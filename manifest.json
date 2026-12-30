@@ -1,0 +1,14 @@
+{
+  "name": "Stall Book",
+  "short_name": "Stall Book",
+  "description": "Daily sales, credit, stock and cash close-out for small market stalls.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#161a17",
+  "theme_color": "#161a17",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
