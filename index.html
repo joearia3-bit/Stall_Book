@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stall Book</title>
+  <meta name="theme-color" content="#161a17">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="view" aria-live="polite"></main>
+
+  <nav aria-label="Main">
+    <button data-v="sell" onclick="nav('sell')">Sell</button>
+    <button data-v="today" onclick="nav('today')">Today</button>
+    <button data-v="credit" onclick="nav('credit')">Credit</button>
+    <button data-v="stock" onclick="nav('stock')">Stock</button>
+    <button data-v="more" onclick="nav('more')">More</button>
+  </nav>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
