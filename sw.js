@@ -1,5 +1,5 @@
 // Stall Book service worker: caches the app so it opens with no signal.
-const CACHE = 'stallbook-v1';
+const CACHE = 'stallbook-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', event => {
@@ -25,4 +25,4 @@ self.addEventListener('fetch', event => {
       })
       .catch(() => caches.match('index.html')))
   );
-}); 
+});
