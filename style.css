@@ -58,7 +58,7 @@ button {
   cursor: pointer;
 }
 
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
@@ -98,7 +98,7 @@ button.step {
 }
 
 /* Inputs */
-input, select {
+input, select, textarea {
   font: inherit;
   color: var(--paper);
   background: var(--night-2);
@@ -111,7 +111,14 @@ input, select {
   font-variant-numeric: tabular-nums;
 }
 
-input::placeholder { color: #6e7a6c; }
+input::placeholder, textarea::placeholder { color: #6e7a6c; }
+
+textarea {
+  min-height: 0;
+  padding: 10px 12px;
+  resize: vertical;
+  font-variant-numeric: normal;
+}
 
 .field-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .field-row > * { flex: 1 1 140px; }
@@ -156,4 +163,149 @@ label.lbl {
   border-bottom: 1px solid var(--line);
 }
 .row-line .grow { flex: 1; min-width: 0; }
-.row-line small { disp
+.row-line small { display: block; color: var(--muted); font-size: 14px; }
+.row-line .amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row-line .qty { min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 600 26px/1.2 var(--serif);
+  margin: 14px 0 4px;
+}
+
+.pay-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Summary figures */
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+.figure {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.figure span { display: block; color: var(--muted); font-size: 14px; }
+.figure strong {
+  font: 600 24px/1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.figure.wide { grid-column: 1 / -1; }
+.owe { color: var(--betel); }
+.good { color: var(--leaf); }
+.warn { color: var(--betel); font-size: 15px; }
+
+/* Items and customers */
+.card-row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 60px;
+  padding: 12px;
+  margin: 8px 0;
+  background: var(--night-2);
+  border-left: 5px solid transparent;
+}
+.card-row.owing { border-left-color: var(--betel); }
+.card-row .top { display: flex; justify-content: space-between; gap: 8px; }
+.card-row .figure-small { font-variant-numeric: tabular-nums; }
+.card-row .warn { color: var(--betel); font-size: 14px; }
+
+.stock-item {
+  background: var(--night-2);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  border-left: 5px solid var(--line);
+}
+.stock-item.low { border-left-color: var(--betel); }
+.stock-item .head { display: flex; justify-content: space-between; align-items: baseline; }
+.stock-item .head strong { font: 600 19px/1.2 var(--serif); }
+.stock-item .head small { color: var(--muted); }
+.stock-item .low-note { color: var(--betel); font-size: 14px; }
+
+details.panel {
+  background: var(--night-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+details.panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+details.panel > *:not(summary) { margin-top: 8px; }
+
+.pay-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #25d366;
+  color: #06220f;
+  font-weight: 700;
+  border-radius: 10px;
+  min-height: 52px;
+  line-height: 52px;
+  margin-top: 12px;
+}
+
+.notice { color: var(--muted); padding: 14px 0; }
+
+/* Bottom navigation */
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: #0f120f;
+  border-top: 1px solid var(--line);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+nav button {
+  flex: 1;
+  min-height: 56px;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+nav button.on {
+  color: var(--gold);
+  background: var(--night-2);
+  font-weight: 700;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 96px;
+  transform: translate(-50%, 16px);
+  background: var(--paper);
+  color: #1a1400;
+  padding: 10px 16px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  max-width: 90%;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  #toast { transition: none; }
+}
