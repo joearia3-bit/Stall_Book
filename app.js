@@ -2,6 +2,7 @@
    Money is in kina (K). Dates are local YYYY-MM-DD strings. */
 
 const KEY = 'stallbook-v1';
+const OWNER_WHATSAPP = '67577432661';
 
 /* ---------- helpers ---------- */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -27,7 +28,17 @@ const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
 
 /* ---------- data ---------- */
 function empty() {
-  return { shop: 'My Stall', items: [], customers: [], sales: [], payments: [], expenses: [], restocks: [], closes: [] };
+  return {
+    shop: 'My Stall',
+    items: [],
+    customers: [],
+    sales: [],
+    payments: [],
+    expenses: [],
+    restocks: [],
+    closes: [],
+    feedback: []
+  };
 }
 
 // Sample items with example prices. Edit them in the Stock tab.
@@ -553,7 +564,7 @@ function delItem(id) {
   refresh();
 }
 
-/* ---------- MORE: expenses, close-out, reports, backup ---------- */
+/* ---------- MORE: expenses, close-out, feedback, reports, backup ---------- */
 function renderMore() {
   const t = today();
   const expensesToday = db.expenses.filter(e => e.date === t);
@@ -585,6 +596,20 @@ function renderMore() {
 
     <h3>Last 7 days</h3>
     ${reportHTML()}
+
+    <h3>Feedback</h3>
+    <p class="muted">Tell us what works and what doesn't. Your message opens in WhatsApp.</p>
+    <select id="fbRating" aria-label="Rating">
+      <option value="">Rate the app (optional)</option>
+      <option value="5">5 · Very good</option>
+      <option value="4">4 · Good</option>
+      <option value="3">3 · OK</option>
+      <option value="2">2 · Poor</option>
+      <option value="1">1 · Very poor</option>
+    </select>
+    <textarea id="fbText" rows="4" maxlength="1000"
+      placeholder="What would make Stall Book better for your stall?"></textarea>
+    <button class="primary" onclick="sendFeedback()">Send feedback</button>
 
     <h3>Save and share</h3>
     <button class="quiet" onclick="exportCSV()">Export sales as spreadsheet (CSV)</button>
@@ -676,6 +701,29 @@ function addExpense() {
 function delExpense(id) {
   db.expenses = db.expenses.filter(e => e.id !== id);
   refresh();
+}
+
+function sendFeedback() {
+  const text = document.getElementById('fbText').value.trim();
+  const rating = parseInt(document.getElementById('fbRating').value, 10) || null;
+  if (!text) {
+    toast('Write a message first');
+    return;
+  }
+  db.feedback = db.feedback || [];
+  db.feedback.push({ id: uid(), date: today(), rating, message: text });
+  save();
+
+  const lines = [
+    `Stall Book feedback from ${db.shop}`,
+    rating ? `Rating: ${rating}/5` : null,
+    text
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+
+  document.getElementById('fbText').value = '';
+  document.getElementById('fbRating').value = '';
+  toast('Thank you. Feedback saved.');
 }
 
 function reportHTML() {
